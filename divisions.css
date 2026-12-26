@@ -89,12 +89,12 @@ footer{flex-wrap:wrap}
 .home header nav a:after{bottom:-7px;width:78%;height:5px;clip-path:polygon(0 40%,60% 0,100% 40%,50% 100%);opacity:0}
 .home header nav a[aria-current]:after{opacity:1}
 .home header nav a[aria-current] i{filter:brightness(1.13) drop-shadow(0 0 6px #720610)}
-.home .scene{cursor:pointer}
+.home .feature .scene{cursor:pointer}
 .home .caption{pointer-events:none}
 .home .caption :is(button,a){pointer-events:auto}
 @media(hover:none){.home header nav a:hover:not([aria-current]) i{filter:none}}
 .home #records,.home .feature{min-height:40vw}
-.home .scene.records{top:0;transform:none;width:56%}
+.home .feature .scene.records{top:0;transform:none;width:56%}
 .home .caption{padding-block:1.4vw}
 .home .pager{margin-top:0}
 .home .caption h2{font-size:min(6vw,108px)}
@@ -117,7 +117,7 @@ footer{flex-wrap:wrap}
  .home header nav i{width:min(15vw,69px)}
  .home header nav a span{flex-direction:column;gap:1px}
  .home header nav span img{height:min(3.6vw,18px);max-width:100%}
- .home .scene.records{width:100%;top:0;transform:none}
+ .home .feature .scene.records{width:100%;top:0;transform:none}
  .home .caption h2{font-size:10vw}
  .home .feature,.home #records{min-height:0}
  .home .caption{padding:0 2% 12px}

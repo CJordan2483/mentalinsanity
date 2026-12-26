@@ -1,4 +1,4 @@
-import {games,awards} from './catalog.mjs'
+;(async()=>{
 const params=new URLSearchParams(location.search)
 const game=games.find(g=>g.slug===params.get('game'))
 const view=params.get('view')
@@ -17,7 +17,7 @@ let state
 let registering=false
 function member(){
  const mode=registering?'Create account':'Sign in'
- if(!state)return '<section id="account">Member services are offline. Registration, alpha enrollment and private feedback are unavailable.</section>'
+ if(!state)return ''
  return `<section id="account">${state.preview?'<small>Local preview · fictional data only</small><p>Use a made-up password. Nothing here reaches the studio.</p>':''}
  ${state.name?`Signed in as <strong>${esc(state.name)}</strong> <button data-action="logout">Sign out</button>`:
  `<h2>${mode}</h2><form>
@@ -29,6 +29,7 @@ function member(){
  <output role="status"></output></form>`}</section>`
 }
 function releases(g){
+ if(!state)return ''
  const rows=(state?.releases||[]).filter(r=>r.game===g.id)
  return `<section><h2>Downloads &amp; version history</h2>${rows.map(r=>{
  const url=URL.parse(r.url)
@@ -40,22 +41,23 @@ function releases(g){
 function product(g){
  const row=state?.stats.find(r=>r.id===g.id)
  document.title=g.title+' • Mental Insanity Gaming'
- return `<a href="gaming.html">← All games</a><div class="hero"><small>In development</small><h1>${g.title}</h1>
- ${g.id==='nine'?'<h2>Trial Grounds</h2><p>Swing through numbered gates in order. Carry speed around each corner to beat your time, or explore without a clock in Free Roam.</p><strong>Test platforms · Android &amp; Windows x64</strong>':''}</div>
+ return `<a href="gaming.html">← All games</a><div class="game-title"><small>In development</small><h2>${g.title}</h2>
+ ${g.id==='nine'?'<h3>Trial Grounds</h3><p>Swing through numbered gates in order. Carry speed around each corner to beat your time, or explore without a clock in Free Roam.</p><strong>Test platforms · Android &amp; Windows x64</strong>':''}</div>
  ${releases(g)}
  <div class="grid"><article><small>Playtesting</small><h2>Alpha enrollment</h2>
- ${row?.enrolled?'Enrollment recorded. Build access is separate.':row?'<button data-action="enroll">Enroll in alpha</button>':state?'<a class="action" href="#account">Sign in or create account</a>':'Enrollment offline'}</article>
+ ${row?.enrolled?'Enrollment recorded. Build access is separate.':row?'<button data-action="enroll">Enroll in alpha</button>':state?'<a class="action" href="#account">Sign in or create account</a>':'Registration isn’t open yet.'}</article>
  <article class="row"><img width="124" src="images/${g.slug}.png" alt="QR code for ${g.title}">
  <div><h3>Share this game</h3><button id="copy">Copy link</button> <a download href="images/${g.slug}.png">Save QR</a></div>
  <p>${share(g)}</p></article></div>
- ${member()}<section><h2>Private feedback</h2>
+ ${member()}
+ ${state?`<section><h2>Private feedback</h2>
  ${row?`<p>${g.focus} Leave out personal information.</p><form>
  <label>Category<select name="kind"><option>Bug</option><option>Suggestion</option></select></label>
  <label>Details<textarea name="body" rows="5" required maxlength="3000"></textarea></label>
- <button value="report">Submit privately</button><output role="status"></output></form>`:state?'Sign in to send a bug or suggestion.':'Feedback offline.'}</section>`
+ <button value="report">Submit privately</button><output role="status"></output></form>`:state?'Sign in to send a bug or suggestion.':''}</section>`:''}`
 }
 function profile(){
- return `<h1>Tester profile</h1>${member()}${state?.name?`<h2>Across all games</h2>
+ return `<h2>Tester profile</h2>${member()}${state?.name?`<h2>Across all games</h2>
  <p>${state.stats.filter(r=>r.enrolled).length} alpha enrollments · ${state.stats.reduce((n,r)=>n+r.reports,0)} submissions</p>
  <div class="grid">${games.map(g=>{
  const r=state.stats.find(s=>s.id===g.id)
@@ -66,17 +68,19 @@ function profile(){
  ${awards.map(a=>`<span class="badge">${a}</span>`).join('')}`
 }
 function render(){
- const accountLink=document.querySelector('#account-link')
- accountLink.hidden=view==='forums'&&!game
- accountLink.textContent=!state?'Services offline':state.name?'Account':'Sign in / Create account'
- page.innerHTML=(game?product(game):view==='profile'?profile():view==='forums'?
- `<small>Community preview · read only</small><h1>Forums</h1>
- ${['Studio news','Nine Below','Ball Game','Forum games','Browser arcade'].map(t=>`<details><summary>${t}</summary>No topics yet. Posting is closed.</details>`).join('')}
- <a href="gaming.html">Use a game page for private reports</a>`:
- `<div class="banner"><div><small>CJ Jordan presents</small><h1>Mental Insanity Gaming</h1><p>Games built from broken systems.</p><a class="action" href="#games">Explore games ↓</a></div>
- <img src="images/MainLogo1.png" alt="Mental Insanity"></div>
- <div id="games" class="grid">${games.map((g,i)=>`<article><small>Game 0${i+1}</small><h2>${g.title}</h2><a class="action" href="${link(g)}">View game →</a></article>`).join('')}</div>
- ${member()}<h2>Were you here from the beginning?</h2><a href="?view=profile">Explore tester recognition →</a>`)
+ const current=game?'games':view||'games'
+ for(const el of document.querySelectorAll('.subnav a')){
+   if((new URL(el.href).searchParams.get('view')||'games')===current)el.setAttribute('aria-current','page')
+ }
+ const cards='<div id="games" class="grid">'+games.map((g,i)=>
+   '<article><small>Game 0'+(i+1)+'</small><h3>'+esc(g.title)+'</h3><a class="action" href="'+link(g)+'">View game →</a></article>'
+ ).join('')+'</div>'
+ if(game)page.innerHTML=product(game)
+ else if(view==='profile')page.innerHTML=profile()
+ else if(view==='alpha')page.innerHTML='<h2>Alpha testing</h2><p>'+(state?'Choose a game to check enrollment.':'Registration isn’t open yet. Explore the games below.')+'</p>'+cards
+ else if(view==='forums')page.innerHTML='<small>Read-only preview</small><h2>Forums</h2>'+
+   ['Studio news',...games.map(g=>esc(g.title)),'Forum games','Browser arcade'].map(t=>'<details><summary>'+t+'</summary>No topics yet. Posting is closed.</details>').join('')
+ else page.innerHTML=cards+member()+'<h2>Were you here from the beginning?</h2><a class="action" href="?view=profile">Explore tester recognition →</a>'
  page.querySelector('#copy')?.addEventListener('click',async e=>{
  const btn=e.target
  try{await navigator.clipboard.writeText(share(game));btn.textContent='Copied'}catch{btn.textContent='Select the link below'}
@@ -122,3 +126,5 @@ page.onclick=async e=>{
  try{state=await api(action);render()}catch{e.target.textContent='Request failed. Retry'}
 }
 render()
+
+})()
