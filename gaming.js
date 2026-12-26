@@ -38,11 +38,34 @@ function releases(g){
  ${url?.protocol==='https:'?`<a class="action" href="${esc(url.href)}">Download ${esc(r.version)}</a>`:''}`
  }).join('')||(state?'<p>No builds available yet. Each release will include installation steps and a list of changes.</p>':'<p>Release service offline. Availability is unknown.</p>')}</section>`
 }
+function shot(g,i){
+ const [id,alt]=g.shots[i]
+ return '<img src="images/'+g.slug+'-'+id+'.jpg" alt="'+esc(alt)+'">'
+}
+function gallery(g){
+ return '<div class="shots">'+g.shots.map((_,i)=>'<button data-shot="'+i+'" aria-haspopup="dialog">'+shot(g,i)+'</button>').join('')+'</div>'
+}
+const viewer=document.querySelector('#viewer')
+let current=0
+function showShot(i){
+ const count=game.shots.length
+ current=(i+count)%count
+ viewer.querySelector('img').outerHTML=shot(game,current)
+ viewer.querySelector('span').textContent=(current+1)+' / '+count
+ if(!viewer.open)viewer.showModal()
+}
+viewer.querySelector('[aria-label^="Previous"]').onclick=()=>showShot(current-1)
+viewer.querySelector('[aria-label^="Next"]').onclick=()=>showShot(current+1)
+viewer.onkeydown=e=>{
+ if(e.key==='ArrowLeft')showShot(current-1)
+ if(e.key==='ArrowRight')showShot(current+1)
+}
 function product(g){
  const row=state?.stats.find(r=>r.id===g.id)
  document.title=g.title+' • Mental Insanity Gaming'
  return `<a href="gaming.html">← All games</a><div class="game-title"><small>In development</small><h2>${g.title}</h2>
- ${g.id==='nine'?'<h3>Trial Grounds</h3><p>Swing through numbered gates in order. Carry speed around each corner to beat your time, or explore without a clock in Free Roam.</p><strong>Test platforms · Android &amp; Windows x64</strong>':''}</div>
+ ${g.id==='nine'?'<h3>Trial Grounds</h3><p>Swing through numbered gates in order. Carry speed around each corner to beat your time, or explore without a clock in Free Roam.</p><strong>Test platforms · Android &amp; Windows x64</strong>':'<p>Pip and Puck face off in the arena. The game’s name is still a work in progress.</p>'}</div>
+ ${gallery(g)}
  ${releases(g)}
  <div class="grid"><article><small>Playtesting</small><h2>Alpha enrollment</h2>
  ${row?.enrolled?'Enrollment recorded. Build access is separate.':row?'<button data-action="enroll">Enroll in alpha</button>':state?'<a class="action" href="#account">Sign in or create account</a>':'Registration isn’t open yet.'}</article>
@@ -73,7 +96,7 @@ function render(){
    if((new URL(el.href).searchParams.get('view')||'games')===current)el.setAttribute('aria-current','page')
  }
  const cards='<div id="games" class="grid">'+games.map((g,i)=>
-   '<article><small>Game 0'+(i+1)+'</small><h3>'+esc(g.title)+'</h3><a class="action" href="'+link(g)+'">View game →</a></article>'
+   '<article><a class="cover" href="'+link(g)+'">'+shot(g,0)+'</a><small>Game 0'+(i+1)+'</small><h3>'+esc(g.title)+'</h3><a class="action" href="'+link(g)+'">View game →</a></article>'
  ).join('')+'</div>'
  if(game)page.innerHTML=product(game)
  else if(view==='profile')page.innerHTML=profile()
@@ -112,6 +135,8 @@ page.onsubmit=async e=>{
  finally{btn.disabled=false;if(toggle)toggle.disabled=false}
 }
 page.onclick=async e=>{
+ const thumb=e.target.closest("[data-shot]")
+ if(thumb)return showShot(Number(thumb.dataset.shot))
  if(e.target.matches('[data-mode]')){
  const username=e.target.form.elements.username.value
  registering=!registering
