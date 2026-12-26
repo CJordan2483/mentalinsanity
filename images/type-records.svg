@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 580 134" width="580" height="134">
+<defs>
+<linearGradient id="bone" x2="0" y2="1">
+<stop stop-color="#fff9e7"/><stop offset=".42" stop-color="#eddfc6"/><stop offset=".51" stop-color="#c4ae91"/><stop offset=".85" stop-color="#f5e9d1"/><stop offset="1" stop-color="#ae9578"/>
+</linearGradient>
+<g id="face" fill-rule="evenodd"><path transform="translate(4 0)" d="M0 -3L55 0 74 16 74 41 53 56 75 90 87 107 59 99 33 59 28 59 28 89 38 100 0 104 10 88 10 10ZM28 11V48L47 46 56 37 56 20 46 11Z"/>
+<path transform="translate(97 0)" d="M0 -3L65 0 69 27 54 11 28 10 28 43 45 42 55 32 52 68 43 54 28 54 28 90 53 88 70 69 63 101 0 100 10 89 10 10Z"/>
+<path transform="translate(173 0)" d="M70 -5L69 33 52 12 38 10 21 26 21 75 38 91 53 88 72 66 65 96 36 104 12 92 2 72 2 28 14 8 37 -2 58 2Z"/>
+<path transform="translate(251 0)" d="M39 -5L66 7 78 28 78 72 65 94 39 105 13 94 1 72 1 28 13 7ZM39 7L20 23 20 77 39 93 59 77 59 23Z"/>
+<path transform="translate(335 0)" d="M0 -3L55 0 74 16 74 41 53 56 75 90 87 107 59 99 33 59 28 59 28 89 38 100 0 104 10 88 10 10ZM28 11V48L47 46 56 37 56 20 46 11Z"/>
+<path transform="translate(428 0)" d="M0 -3L52 1 75 23 75 77 52 99 0 104 10 89 10 11ZM28 11V89L43 88 56 73 56 27 43 12Z"/>
+<path transform="translate(509 0)" d="M65 -5L64 31 48 11 30 10 20 19 20 30 65 59 65 84 46 101 14 98 3 105 4 67 22 89 39 90 47 81 47 70 3 41 3 16 22 0 54 2Z"/></g>
+</defs>
+<use href="#face" y="9" fill="#503a2c" stroke="#503a2c" stroke-width="2"/>
+<use href="#face" y="5" fill="#937a5c"/>
+<use href="#face" y="-2" fill="#fffbee"/>
+<use href="#face" fill="url(#bone)"/>
+</svg>

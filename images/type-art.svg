@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 267 134" width="267" height="134">
+<defs>
+<linearGradient id="bone" x2="0" y2="1">
+<stop stop-color="#fff9e7"/><stop offset=".42" stop-color="#eddfc6"/><stop offset=".51" stop-color="#c4ae91"/><stop offset=".85" stop-color="#f5e9d1"/><stop offset="1" stop-color="#ae9578"/>
+</linearGradient>
+<g id="face" fill-rule="evenodd"><path transform="translate(4 0)" d="M0 105L10 88 32 9 26 0 59 -4 51 9 72 89 82 104 44 98 53 88 49 72 26 72 22 89 29 99ZM29 61H47L38 25Z"/>
+<path transform="translate(92 0)" d="M0 -3L55 0 74 16 74 41 53 56 75 90 87 107 59 99 33 59 28 59 28 89 38 100 0 104 10 88 10 10ZM28 11V48L47 46 56 37 56 20 46 11Z"/>
+<path transform="translate(185 0)" d="M0 29L4 -4 14 0 62 0 72 -4 76 29 61 11 47 11 47 87 56 96 37 107 19 96 29 87 29 11 14 11Z"/></g>
+</defs>
+<use href="#face" y="9" fill="#503a2c" stroke="#503a2c" stroke-width="2"/>
+<use href="#face" y="5" fill="#937a5c"/>
+<use href="#face" y="-2" fill="#fffbee"/>
+<use href="#face" fill="url(#bone)"/>
+</svg>

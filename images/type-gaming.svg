@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 501 134" width="501" height="134">
+<defs>
+<linearGradient id="bone" x2="0" y2="1">
+<stop stop-color="#fff9e7"/><stop offset=".42" stop-color="#eddfc6"/><stop offset=".51" stop-color="#c4ae91"/><stop offset=".85" stop-color="#f5e9d1"/><stop offset="1" stop-color="#ae9578"/>
+</linearGradient>
+<g id="face" fill-rule="evenodd"><path transform="translate(4 0)" d="M71 -5L70 31 53 12 38 10 21 26 21 75 38 91 55 84 55 59 39 48 82 46 73 58 73 96 62 92 38 105 13 93 2 72 2 28 14 8 37 -2 58 2Z"/>
+<path transform="translate(92 0)" d="M0 105L10 88 32 9 26 0 59 -4 51 9 72 89 82 104 44 98 53 88 49 72 26 72 22 89 29 99ZM29 61H47L38 25Z"/>
+<path transform="translate(180 0)" d="M0 -9L27 1 48 59 69 1 94 -9 84 10 84 88 95 104 61 97 66 88 66 33 46 106 21 32 21 88 30 99 0 105 10 88 10 10Z"/>
+<path transform="translate(281 0)" d="M0 -4L20 2 39 -4 29 11 29 89 40 105 20 99 0 105 10 89 10 11Z"/>
+<path transform="translate(327 0)" d="M0 -6L26 0 58 65 58 10 48 0 80 -3 70 10 70 110 55 99 21 31 21 89 32 99 0 104 9 90 9 10Z"/>
+<path transform="translate(413 0)" d="M71 -5L70 31 53 12 38 10 21 26 21 75 38 91 55 84 55 59 39 48 82 46 73 58 73 96 62 92 38 105 13 93 2 72 2 28 14 8 37 -2 58 2Z"/></g>
+</defs>
+<use href="#face" y="9" fill="#503a2c" stroke="#503a2c" stroke-width="2"/>
+<use href="#face" y="5" fill="#937a5c"/>
+<use href="#face" y="-2" fill="#fffbee"/>
+<use href="#face" fill="url(#bone)"/>
+</svg>

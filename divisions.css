@@ -1,0 +1,125 @@
+
+[data-icon="records"]{background-position:6.74955595026643% 40%}
+.scene.records{aspect-ratio:642/536;background-image:url(images/strat-study.png);background-size:174.7663551401869% auto;background-position:100% 78.52193995381063%}
+[data-icon="gaming"]{background-position:28.41918294849023% 40%}
+.scene.gaming{aspect-ratio:532/202;background-image:url(images/chapters-study.png);background-size:192.4812030075188% auto;background-position:100% 50.67466266866567%}
+[data-icon="productions"]{background-position:49.733570159857905% 40%}
+.scene.productions{aspect-ratio:480/204;background-image:url(images/chapters-study.png);background-size:213.33333333333334% auto;background-position:0% 66.06606606606607%}
+[data-icon="press"]{background-position:71.40319715808171% 40%}
+.scene.press{aspect-ratio:520/204;background-image:url(images/chapters-study.png);background-size:196.92307692307693% auto;background-position:100% 81.68168168168168%}
+[data-icon="art"]{background-position:92.89520426287744% 40%}
+.scene.art{aspect-ratio:536/234;background-image:url(images/chapters-study.png);background-size:191.044776119403% auto;background-position:0% 100%}
+/* Each 118px window starts at y=20 in the 681 × 168 supplied emblem strip. */
+[data-icon]{display:block;width:54px;aspect-ratio:1;background-image:url(images/seals.png);background-size:577.11864% auto;border-radius:50%}
+nav a:hover i,nav a:focus-visible i{filter:brightness(1.25)}
+.home nav{position:relative;background:#000;display:grid;grid-template-columns:repeat(5,1fr);padding:0 5% 12px;gap:0;border-top:none;scroll-margin:0}
+.home nav a{font:bold clamp(14px,1.72vw,32px)/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;gap:4px}
+.home nav i{width:min(15.2vw,198px)}
+.home nav a:after{width:36px;left:50%;transform:translateX(-50%);bottom:-17px;height:18px;clip-path:polygon(0 0,50% 32%,100% 0,50% 100%)}
+.caption h2,.home #studio dialog h2,.history summary{background:linear-gradient(#fff9e5 5%,#f2e1c7 42%,#c7ab8c 68%,#f5e8d1 88%);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #40291b) drop-shadow(0 2px 4px black)}
+.home #studio{padding:0;background:#030202}
+.feature{position:relative;isolation:isolate;min-height:clamp(390px,45vw,820px);overflow:hidden;display:flex;align-items:center}
+.feature[hidden]{display:none}
+.scene{position:absolute;right:0;top:50%;transform:translateY(-50%);width:65%;z-index:-1;background-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent,#000 20%),linear-gradient(transparent,#000 9%,#000 89%,transparent);mask-composite:intersect}
+.scene:not(.records){width:76%;mask-image:linear-gradient(90deg,transparent,#000 28%),linear-gradient(transparent,#000 15%,#000 82%,transparent);mask-composite:intersect}
+.caption{padding:3% 0 3% 7%;width:50%}
+.caption h2,.home #studio dialog h2{font:bold clamp(50px,6.7vw,130px)/.84 var(--display);text-transform:uppercase;letter-spacing:-.045em;margin:0;padding:.14em .05em}
+.caption strong{display:block;font-size:.94em}
+#productions strong{font-size:.62em}
+.caption h2:after{content:"";display:block;height:.16em;background:#ba0c15;width:76%;margin-top:.08em;clip-path:polygon(0 70%,38% 0,100% 59%,53% 38%,68% 64%,32% 34%)}
+.caption p{font:italic clamp(23px,2.65vw,54px) var(--display);color:#f0dec4;margin:1vw 0 2vw}
+.enter,.pager button{display:inline-block;font:bold clamp(15px,1.55vw,30px) var(--display);text-transform:uppercase;letter-spacing:.06em;border:2px solid #a9181d;color:#efdbbf;padding:.65em 1em}
+.pager{display:flex;gap:1em;align-items:center;margin-top:1vw;font: bold 17px Georgia;letter-spacing:.12em}
+.pager button{border:0;box-shadow:none;font-size:28px;background:none;padding:.28em}
+.home #studio dialog{padding:32px;width:min(92%,600px);border:1px solid #771520}
+.home #studio dialog h2{font-size:clamp(24px,6vw,54px);margin-bottom:18px}
+.history{padding:1em 6%}
+.history p{margin:1em auto}
+footer{flex-wrap:wrap}
+@media(max-width:760px){
+ .home nav{padding:0 1% 8px}
+ .home nav a{font-size:clamp(9px,2.7vw,16px);letter-spacing:0;white-space:normal;text-align:center;align-content:start}
+ .home nav i{width:18vw}
+ .home nav a:after{bottom:-13px;width:22px;height:12px}
+ .feature{display:block;min-height:0}
+ .scene,.scene:not(.records){position:relative;width:100%;transform:none;top:0;mask-image:linear-gradient(transparent,#000 10%,#000 79%,transparent)}
+ .caption{padding:0 3% 18px;text-align:center;width:100%}
+ .caption h2{font-size:10vw}
+ .caption strong,#productions strong{display:inline;font-size:inherit}
+ .caption h2:after{margin:auto;width:56%}
+ .caption p{margin:6px 0 18px}
+ .pager{justify-content:center}
+ .home header{position:relative}
+}
+.home nav {align-items:start}
+.scene.records{top:0;transform:none;mask-image:linear-gradient(90deg,transparent,#000 17%),linear-gradient(transparent,#000 4%,#000 92%,transparent);mask-composite:intersect}
+@media(min-width:761px){#records{min-height:54.3vw}}
+@media(max-width:760px){
+ .home nav{grid-template-columns:1fr 1fr 1.28fr 1fr 1fr}
+ .home nav a{font-size:2.54vw;justify-items:center}
+ .home nav i{width:16.8vw}
+ .home nav a{grid-template-rows:16.8vw auto}
+ .home nav a span{width:100%}
+}
+
+/* Letterforms from grinn-stack, with a simplified bevel for small sizes. */
+.home nav a span{display:flex;align-items:center;justify-content:center;gap:.29em;filter:drop-shadow(0 2px 2px #000);background:none}
+.home nav span img{height:min(1.86vw,35px);width:auto}
+.home nav a:is(:hover,:focus-visible,[aria-current]) span{filter:brightness(1.12) drop-shadow(0 2px 4px #730513)}
+@media(max-width:760px){
+ .home nav a span{flex-direction:column;gap:1px}
+ .home nav span img{height:3.45vw;max-width:98%;object-fit:contain}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .home .hero h1{width:78%;left:11%;top:3%}
+ .home .hero button{right:4%;bottom:5%;font-size:12px;min-height:44px;padding:0 12px}
+}
+@media(max-width:760px){
+ .home .member button,.home .pager button,.home .enter,.home dialog button{min-height:44px;min-width:44px}
+}
+
+/* Showcase header. Selection always requires a click or tap. */
+.home header{height:auto;display:grid;grid-template-columns:9% 1fr auto;align-items:center;gap:1vw;padding:6px 2.3%;background:#000;border-bottom:1px solid #71111b}
+.home header .brand img:first-child{width:min(100%,112px)}
+.home header nav{order:0;position:static;padding:0;border:none;grid-template-columns:1fr 1fr 1.38fr 1fr 1fr}
+.home header nav i{width:clamp(54px,5.6vw,80px)}
+.home header nav a{padding:2px 0 5px;gap:3px;grid-template-rows:auto auto;align-content:center}
+.home header nav a span{flex-direction:row;gap:.22em}
+.home header nav span img{height:min(1.28vw,21px);max-width:none}
+.home header nav a:after{bottom:-7px;width:78%;height:5px;clip-path:polygon(0 40%,60% 0,100% 40%,50% 100%);opacity:0}
+.home header nav a[aria-current]:after{opacity:1}
+.home header nav a[aria-current] i{filter:brightness(1.13) drop-shadow(0 0 6px #720610)}
+.home .scene{cursor:pointer}
+.home .caption{pointer-events:none}
+.home .caption :is(button,a){pointer-events:auto}
+@media(hover:none){.home header nav a:hover:not([aria-current]) i{filter:none}}
+.home #records,.home .feature{min-height:40vw}
+.home .scene.records{top:0;transform:none;width:56%}
+.home .caption{padding-block:1.4vw}
+.home .pager{margin-top:0}
+.home .caption h2{font-size:min(6vw,108px)}
+@media(hover:hover) and (pointer:fine){
+ .home header nav a:hover i{filter:brightness(1.4) drop-shadow(0 0 7px #b00613)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .home .feature:not([hidden]),.home #opening:not([hidden]){animation:reveal .38s ease-out}
+ .home header nav i{transition:filter .2s}
+ @keyframes reveal{from{opacity:.25;filter:brightness(.5)}to{opacity:1;filter:none}}
+}
+@media(max-width:1050px){
+ .home header{grid-template-columns:auto 1fr;gap:0;padding:2px 2% 5px}
+ .home header .brand img:first-child{width:66px}
+ .home header .member{justify-self:end}
+ .home header nav{grid-column:1/-1;order:3}
+ .home header nav span img{height:1.85vw}
+}
+@media(max-width:760px){
+ .home header nav i{width:min(15vw,69px)}
+ .home header nav a span{flex-direction:column;gap:1px}
+ .home header nav span img{height:min(3.6vw,18px);max-width:100%}
+ .home .scene.records{width:100%;top:0;transform:none}
+ .home .caption h2{font-size:10vw}
+ .home .feature,.home #records{min-height:0}
+ .home .caption{padding:0 2% 12px}
+ .home header .brand img:first-child{width:62px}
+}
