@@ -61,6 +61,6 @@
      a.href=invite;a.target='_blank';a.rel='noopener noreferrer'
     }else{a.textContent='Request Discord invite';a.href='mailto:mentalinsanity2023@gmail.com?subject=Discord%20invite'}
    }
-   document.body.insertAdjacentHTML('beforeend',`<footer><a href="big-grinn.html">Big Grinn</a><a href="mental-health.html">Mental Health</a><a href="mailto:mentalinsanity2023@gmail.com">Contact</a><a href="https://paypal.me/cj248324" target="_blank" rel="noopener noreferrer">Support the Madness</a><span>Stay sane… or don’t.</span><a href="${document.querySelector("base")?location.pathname:""}#top">Back to top ↑</a></footer>`)
+   document.body.insertAdjacentHTML('beforeend',`<footer><a href="big-grinn.html">Big Grinn</a><a href="mental-health.html">Mental Health</a><a href="contact/">Contact</a><a href="https://paypal.me/cj248324" target="_blank" rel="noopener noreferrer">Support the Madness</a><span>Stay sane… or don’t.</span><a href="${document.querySelector("base")?location.pathname:""}#top">Back to top ↑</a></footer>`)
  })
 })()

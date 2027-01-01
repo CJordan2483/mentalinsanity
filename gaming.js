@@ -66,7 +66,7 @@ function product(g){
  const row=state?.stats.find(r=>r.id===g.id)
  document.title=g.title+' • Mental Insanity Gaming'
  return `<a href="gaming.html">← All games</a><div class="game-title"><small>In development</small><h2>${g.title}</h2>
- ${g.id==='nine'?'<h3>Trial Grounds</h3><p>Swing through numbered gates in order. Carry speed around each corner to beat your time, or explore without a clock in Free Roam.</p><strong>Test platforms · Android &amp; Windows x64</strong>':'<p>Pip and Puck face off in the arena. The game’s name is still a work in progress.</p>'}</div>
+ ${g.id==='nine'?'<h3>Trial Grounds</h3><p>'+esc(g.summary)+'</p><strong>Test platforms · Android &amp; Windows x64</strong>':'<p>'+esc(g.summary)+'</p>'}</div>
  ${gallery(g)}
  ${releases(g)}
  <div class="grid"><article><small>Playtesting</small><h2>Closed alpha</h2>

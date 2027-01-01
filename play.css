@@ -27,3 +27,11 @@
  .playHero img{height:auto}.playHero:after{background:linear-gradient(transparent,#100a0b 150px)}
  .playTabs{gap:0}.playTabs a{padding:8px;font-size:11px}.shareGame img{width:94px;height:auto}
 }
+
+#contactForm{max-width:700px;margin:0 auto}
+#contactForm label:not([hidden]){display:block;font-weight:bold;margin-bottom:18px}
+#contactForm :is(input,select,textarea){display:block;box-sizing:border-box;width:100%;margin-top:5px;padding:12px;color:#fff1dd;background:#0e0b0c;border:1px solid #865451;font:16px/1.5 system-ui;border-radius:3px}
+#contactForm :focus-visible{outline:2px solid #ff837e}
+#contactForm textarea{resize:vertical}
+#contactForm [role=status]{color:#f4dfba}
+#contactForm+p{text-align:center}
