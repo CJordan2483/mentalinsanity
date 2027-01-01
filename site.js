@@ -1,5 +1,7 @@
 // Shared navigation for static pages. The homepage alone uses in-place selection.
 ;(() => {
+ const accounts=false // opt-in export only
+ const invite='https://discord.gg/TdKgTnxMN'
  const active=document.body.dataset.page
  const home=active==='home'
  const divisions=['Records','Gaming','Productions','Press','Art']
@@ -22,18 +24,43 @@
 </defs></svg>
 
  <header><a class="brand" href="${home?'#top':'index.html'}" aria-label="Mental Insanity home"><img src="images/mi-emblem.png" alt=""></a>
+ <div class="quick"><a href="${accounts?'account.html?to=Forums':'community/'}">Forums</a><a href="community/">Community</a><a data-discord href="community/">Discord ↗</a></div>
  <nav id="divisions" aria-label="Divisions">${links}</nav>
  <div class="member">
 <button id="login"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#rim"/><use href="#hood"/><circle cx="50" cy="50" r="45" fill="url(#chips)"/></svg><span>Log in</span></button>
-<button id="join">Join the Insanity</button></div></header>
+<button id="join">Sign up</button>
+<details class="identity" hidden><summary>My account ▾</summary><div></div></details></div></header>
  <dialog id="membership" aria-labelledby="account-title">
  <form method="dialog"><button>Close ×</button></form>
  <h2 id="account-title">Membership</h2>
- <p>Accounts are in development. You can explore all five divisions without signing in.</p>
+ <p>Accounts are in development. You can explore all five divisions without signing in.</p><p><a data-discord href="community/">Join Discord ↗</a></p>
  </dialog>`)
+ if(document.querySelector("base")) for(const use of document.querySelectorAll('header use'))use.setAttribute('href',location.pathname+use.getAttribute('href'))
+ const menu=document.querySelector('.identity')
+ const login=document.querySelector('#login'),join=document.querySelector('#join')
+ function updateMenu(){
+  if(!accounts)return
+  const signed=!!sessionStorage.getItem('mi-account-v1')&&!!sessionStorage.getItem('mi-member-nav')
+  login.hidden=join.hidden=signed
+  menu.hidden=!signed
+  menu.open=false
+  const links={Home:'The Asylum',Profile:'My profile',Games:'My games',Downloads:'Downloads',Forums:'Forums',Inbox:'Notifications',Settings:'Account settings'}
+  if(sessionStorage.getItem('mi-member-nav')==='admin')links.Admin='The Control Room'
+  links.Exit='Sign out…'
+  menu.querySelector('div').innerHTML=Object.entries(links).map(([to,label])=>'<a href="account.html?to='+to+'">'+label+'</a>').join('')
+ }
+ updateMenu()
+ window.addEventListener('pageshow',updateMenu)
+ document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
  const panel=document.getElementById('membership')
  for(const button of document.querySelectorAll('.member button'))button.onclick=()=>panel.showModal()
  document.addEventListener('DOMContentLoaded',()=>{
-   document.body.insertAdjacentHTML('beforeend',`<footer><a href="big-grinn.html">Big Grinn</a><a href="mental-health.html">Mental Health</a><a href="mailto:mentalinsanity2023@gmail.com">Contact</a><a href="https://paypal.me/cj248324">Support the Madness</a><span>Stay sane… or don’t.</span><a href="#top">Back to top ↑</a></footer>`)
+   for(const a of document.querySelectorAll('[data-discord]')){
+    if(Date.now()<Date.parse('2027-01-31T17:18:54Z')){
+     a.href=invite;a.target='_blank';a.rel='noopener noreferrer'
+    }else{a.textContent='Request Discord invite';a.href='mailto:mentalinsanity2023@gmail.com?subject=Discord%20invite'}
+   }
+   document.body.insertAdjacentHTML('beforeend',`<footer><a href="big-grinn.html">Big Grinn</a><a href="mental-health.html">Mental Health</a><a href="mailto:mentalinsanity2023@gmail.com">Contact</a><a href="https://paypal.me/cj248324" target="_blank" rel="noopener noreferrer">Support the Madness</a><span>Stay sane… or don’t.</span><a href="${document.querySelector("base")?location.pathname:""}#top">Back to top ↑</a></footer>`)
  })
 })()

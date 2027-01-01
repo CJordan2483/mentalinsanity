@@ -1,11 +1,12 @@
 ;(async()=>{
 const params=new URLSearchParams(location.search)
 const game=games.find(g=>g.slug===params.get('game'))
+if(game)return location.replace('play/'+game.slug+'/')
 const view=params.get('view')
 const page=document.querySelector('#page')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-const link=g=>'?game='+g.slug
-const share=g=>'https://mentalinsanity.com/gaming.html'+link(g)
+const link=g=>'play/'+g.slug+'/'
+const share=g=>'https://mentalinsanity.com/'+link(g)
 async function api(action,data={}){
  const res=await fetch('/api/mig',{method:'POST',headers:{'Content-Type':'application/json'},
  body:JSON.stringify({...data,action,game:game?.id})})
@@ -14,12 +15,13 @@ async function api(action,data={}){
 }
 let state
 // Static Pages release. Member services are unavailable.
-let registering=false
+let registering=state?.preview&&params.get('join')==='1'
+const alphaLabel=status=>({pending:'Request pending approval',approved:'Approved',denied:'Request declined',revoked:'Access revoked',unavailable:'Applications closed'})[status]||'No request'
 function member(){
  const mode=registering?'Create account':'Sign in'
  if(!state)return ''
- return `<section id="account">${state.preview?'<small>Local preview · fictional data only</small><p>Use a made-up password. Nothing here reaches the studio.</p>':''}
- ${state.name?`Signed in as <strong>${esc(state.name)}</strong> <button data-action="logout">Sign out</button>`:
+ return `<section id="account">${state.preview?'<small>Local preview · fictional data only</small><p>Use a made-up password. Email verification is simulated. Joining Mental Insanity does not grant alpha access.</p>':''}
+ ${state.name?`Signed in as <strong>${esc(state.name)}</strong> ${state.memberNumber?" · Mental Insanity member #"+esc(state.memberNumber):""} <button data-action="logout">Sign out</button>`:
  `<h2>${mode}</h2><form>
  <label>Username (3–32 lowercase letters, digits, _ or -)<input name="username" autocomplete="username" pattern="[a-z0-9_\\-]{3,32}" required></label>
  <label>Password (12–128 characters)<input name="password" type="password" autocomplete="${registering?'new':'current'}-password" minlength="12" maxlength="128" required></label>
@@ -35,7 +37,7 @@ function releases(g){
  const url=URL.parse(r.url)
  return `<h3>${esc(r.version)} · ${esc(r.platform)}</h3><small>${esc(r.date)}</small>
  <p>${esc(r.changelog)}</p><strong>Installation</strong><p>${esc(r.install)}</p>
- ${url?.protocol==='https:'?`<a class="action" href="${esc(url.href)}">Download ${esc(r.version)}</a>`:''}`
+ ${url?.protocol==='https:'?`<a class="action" target="_blank" rel="noopener noreferrer" href="${esc(url.href)}">Download ${esc(r.version)}</a>`:''}`
  }).join('')||(state?'<p>No builds available yet. Each release will include installation steps and a list of changes.</p>':'<p>Release service offline. Availability is unknown.</p>')}</section>`
 }
 function shot(g,i){
@@ -67,8 +69,8 @@ function product(g){
  ${g.id==='nine'?'<h3>Trial Grounds</h3><p>Swing through numbered gates in order. Carry speed around each corner to beat your time, or explore without a clock in Free Roam.</p><strong>Test platforms · Android &amp; Windows x64</strong>':'<p>Pip and Puck face off in the arena. The game’s name is still a work in progress.</p>'}</div>
  ${gallery(g)}
  ${releases(g)}
- <div class="grid"><article><small>Playtesting</small><h2>Alpha enrollment</h2>
- ${row?.enrolled?'Enrollment recorded. Build access is separate.':row?'<button data-action="enroll">Enroll in alpha</button>':state?'<a class="action" href="#account">Sign in or create account</a>':'Registration isn’t open yet.'}</article>
+ <div class="grid"><article><small>Playtesting</small><h2>Closed alpha</h2>
+ ${g.id!=='nine'?'Applications closed':row?(row.alpha==='none'?'<p>Access requires approval.</p><button data-action="request_alpha">Request closed alpha access</button>':alphaLabel(row.alpha)):state?'<a class="action" href="#account">Sign in or create account</a>':'Registration isn’t open yet.'}</article>
  <article class="row"><img width="124" src="images/${g.slug}.png" alt="QR code for ${g.title}">
  <div><h3>Share this game</h3><button id="copy">Copy link</button> <a download href="images/${g.slug}.png">Save QR</a></div>
  <p>${share(g)}</p></article></div>
@@ -81,16 +83,36 @@ function product(g){
 }
 function profile(){
  return `<h2>Tester profile</h2>${member()}${state?.name?`<h2>Across all games</h2>
- <p>${state.stats.filter(r=>r.enrolled).length} alpha enrollments · ${state.stats.reduce((n,r)=>n+r.reports,0)} submissions</p>
+ <p>${state.stats.filter(r=>r.alpha==="approved").length} alpha approvals · ${state.stats.reduce((n,r)=>n+r.reports,0)} submissions</p>
  <div class="grid">${games.map(g=>{
  const r=state.stats.find(s=>s.id===g.id)
- return `<article><a href="${link(g)}">${g.title}</a><p>${r.enrolled?'Enrolled':'No enrollment'} · ${r.reports} submissions</p>
+ return `<article><a href="${link(g)}">${g.title}</a><p>${alphaLabel(r.alpha)} · ${r.reports} submissions</p>
  ${r.earned.map(a=>`<span class="badge earned">★ ${esc(a)}</span>`).join('')}</article>`
  }).join('')}</div>`:''}
  <h2>Permanent tester achievements</h2><p>Verified early participation can receive manual credit. Score resets leave recognition intact.</p>
  ${awards.map(a=>`<span class="badge">${a}</span>`).join('')}`
 }
+function bindPreviewHeader(){
+ if(!state?.preview)return
+ const login=document.querySelector('#login'),join=document.querySelector('#join')
+ join.hidden=!!state.name
+ login.querySelector('span').textContent=state.name?'My account':'Log in'
+ function open(create){
+   const account=page.querySelector('#account')
+   if(!account){
+     location.href='?view=profile'+(create?'&join=1':'')+'#account'
+     return
+   }
+   registering=create
+   account.outerHTML=member()
+   page.querySelector('#account')?.scrollIntoView({block:'center'})
+   page.querySelector('#account input,#account button')?.focus()
+ }
+ login.onclick=()=>open(false)
+ join.onclick=()=>open(true)
+}
 function render(){
+ bindPreviewHeader()
  const current=game?'games':view||'games'
  for(const el of document.querySelectorAll('.subnav a')){
    if((new URL(el.href).searchParams.get('view')||'games')===current)el.setAttribute('aria-current','page')
@@ -98,9 +120,9 @@ function render(){
  const cards='<div id="games" class="grid">'+games.map((g,i)=>
    '<article><a class="cover" href="'+link(g)+'">'+shot(g,0)+'</a><small>Game 0'+(i+1)+'</small><h3>'+esc(g.title)+'</h3><a class="action" href="'+link(g)+'">View game →</a></article>'
  ).join('')+'</div>'
- if(game)page.innerHTML=product(game)
+ if(game)page.innerHTML='<a class="action" href="'+link(game)+'">Open '+esc(game.title)+' →</a>'+product(game)
  else if(view==='profile')page.innerHTML=profile()
- else if(view==='alpha')page.innerHTML='<h2>Alpha testing</h2><p>'+(state?'Choose a game to check enrollment.':'Registration isn’t open yet. Explore the games below.')+'</p>'+cards
+ else if(view==='alpha')page.innerHTML='<h2>Alpha testing</h2><p>'+(state?'Choose a game to check application status.':'Registration isn’t open yet. Explore the games below.')+'</p>'+cards
  else if(view==='forums')page.innerHTML='<small>Read-only preview</small><h2>Forums</h2>'+
    ['Studio news',...games.map(g=>esc(g.title)),'Forum games','Browser arcade'].map(t=>'<details><summary>'+t+'</summary>No topics yet. Posting is closed.</details>').join('')
  else page.innerHTML=cards+member()+'<h2>Were you here from the beginning?</h2><a class="action" href="?view=profile">Explore tester recognition →</a>'
@@ -128,7 +150,7 @@ page.onsubmit=async e=>{
  else {
  registering=false
  render()
- const next=page.querySelector('[data-action="enroll"],[data-action="logout"]')
+ const next=page.querySelector('[data-action="request_alpha"],[data-action="logout"]')
  next?.focus()
  }
  }catch{form.querySelector('output').textContent='Could not complete request. Check your details and try again.'}

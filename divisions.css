@@ -123,3 +123,16 @@ footer{flex-wrap:wrap}
  .home .caption{padding:0 2% 12px}
  .home header .brand img:first-child{width:62px}
 }
+.home header:has(.quick){grid-template-columns:9% minmax(0,1fr) auto;gap:0 2vw}
+.home header .quick{grid-column:2;grid-row:1;justify-self:center;margin:0;white-space:nowrap}
+.home header .brand{grid-row:1/3}
+.home header .member{grid-column:3;grid-row:1/3;white-space:nowrap}
+.home header nav{grid-column:2;grid-row:2;min-width:0}
+@media(max-width:1050px){
+ .home header:has(.quick){grid-template-columns:auto minmax(0,1fr)}
+ .home header .brand{grid-row:1}
+ .home header .member{grid-column:2;grid-row:1}
+ .home header .quick{grid-column:1/-1;grid-row:2;width:100%;justify-content:center;gap:5vw}
+ .home header nav{grid-column:1/-1;grid-row:3}
+}
+@media(max-width:360px){.home header .quick{font-size:12px}.home header nav span img{height:3.1vw}}
