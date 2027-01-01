@@ -19,7 +19,7 @@ let registering=state?.preview&&params.get('join')==='1'
 const alphaLabel=status=>({pending:'Request pending approval',approved:'Approved',denied:'Request declined',revoked:'Access revoked',unavailable:'Applications closed'})[status]||'No request'
 function member(){
  const mode=registering?'Create account':'Sign in'
- if(!state)return ''
+ if(!state)return '<a class="action" href="account.html">My account</a>'
  return `<section id="account">${state.preview?'<small>Local preview · fictional data only</small><p>Use a made-up password. Email verification is simulated. Joining Mental Insanity does not grant alpha access.</p>':''}
  ${state.name?`Signed in as <strong>${esc(state.name)}</strong> ${state.memberNumber?" · Mental Insanity member #"+esc(state.memberNumber):""} <button data-action="logout">Sign out</button>`:
  `<h2>${mode}</h2><form>
@@ -70,7 +70,7 @@ function product(g){
  ${gallery(g)}
  ${releases(g)}
  <div class="grid"><article><small>Playtesting</small><h2>Closed alpha</h2>
- ${g.id!=='nine'?'Applications closed':row?(row.alpha==='none'?'<p>Access requires approval.</p><button data-action="request_alpha">Request closed alpha access</button>':alphaLabel(row.alpha)):state?'<a class="action" href="#account">Sign in or create account</a>':'Registration isn’t open yet.'}</article>
+ ${g.id!=='nine'?'Applications closed':row?(row.alpha==='none'?'<p>Access requires approval.</p><button data-action="request_alpha">Request closed alpha access</button>':alphaLabel(row.alpha)):state?'<a class="action" href="#account">Sign in or create account</a>':'<a class="action" href="account.html?to=Games">Manage your Nine Below request</a>'}</article>
  <article class="row"><img width="124" src="images/${g.slug}.png" alt="QR code for ${g.title}">
  <div><h3>Share this game</h3><button id="copy">Copy link</button> <a download href="images/${g.slug}.png">Save QR</a></div>
  <p>${share(g)}</p></article></div>
@@ -122,7 +122,7 @@ function render(){
  ).join('')+'</div>'
  if(game)page.innerHTML='<a class="action" href="'+link(game)+'">Open '+esc(game.title)+' →</a>'+product(game)
  else if(view==='profile')page.innerHTML=profile()
- else if(view==='alpha')page.innerHTML='<h2>Alpha testing</h2><p>'+(state?'Choose a game to check application status.':'Registration isn’t open yet. Explore the games below.')+'</p>'+cards
+ else if(view==='alpha')page.innerHTML='<h2>Alpha testing</h2><p>'+(state?'Choose a game to check application status.':'<a class="action" href="account.html?to=Games">Manage your Nine Below request</a> Explore the games below.')+'</p>'+cards
  else if(view==='forums')page.innerHTML='<small>Read-only preview</small><h2>Forums</h2>'+
    ['Studio news',...games.map(g=>esc(g.title)),'Forum games','Browser arcade'].map(t=>'<details><summary>'+t+'</summary>No topics yet. Posting is closed.</details>').join('')
  else page.innerHTML=cards+member()+'<h2>Were you here from the beginning?</h2><a class="action" href="?view=profile">Explore tester recognition →</a>'

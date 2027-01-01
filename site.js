@@ -1,6 +1,6 @@
 // Shared navigation for static pages. The homepage alone uses in-place selection.
 ;(() => {
- const accounts=false // opt-in export only
+ const accounts=true // opt-in export only
  const invite='https://discord.gg/TdKgTnxMN'
  const active=document.body.dataset.page
  const home=active==='home'
@@ -33,7 +33,7 @@
  <dialog id="membership" aria-labelledby="account-title">
  <form method="dialog"><button>Close ×</button></form>
  <h2 id="account-title">Membership</h2>
- <p>Accounts are in development. You can explore all five divisions without signing in.</p><p><a data-discord href="community/">Join Discord ↗</a></p>
+ <p>Manage your Mental Insanity membership on the account page.</p><p><a data-discord href="community/">Join Discord ↗</a></p>
  </dialog>`)
  if(document.querySelector("base")) for(const use of document.querySelectorAll('header use'))use.setAttribute('href',location.pathname+use.getAttribute('href'))
  const menu=document.querySelector('.identity')
@@ -54,7 +54,8 @@
  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
  const panel=document.getElementById('membership')
- for(const button of document.querySelectorAll('.member button'))button.onclick=()=>panel.showModal()
+ document.querySelector('#login').onclick=()=>location.assign('account.html')
+ document.querySelector('#join').onclick=()=>location.assign('account.html?join=1')
  document.addEventListener('DOMContentLoaded',()=>{
    for(const a of document.querySelectorAll('[data-discord]')){
     if(Date.now()<Date.parse('2027-01-31T17:18:54Z')){
