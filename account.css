@@ -603,3 +603,61 @@ body.portal{--bone:#f4e5c8;--rule:#49352c;--ink:#100e0e;background:radial-gradie
 .workspace .gameWing>.topic{width:100%;margin:0}
 .workspace:has(>label input[type=search]) .gameWing>.topic:before{position:absolute;top:50%;transform:translateY(-50%);background-position:66.667% 50%}
 @media(max-width:600px){.gameWing summary{background-size:100% 100%,cover}.gameWing summary strong{max-width:100%}}
+
+
+.negative button{background:linear-gradient(#52221c,#210e0d);border-color:#ad6846}
+.wardrobe .negative p{font-size:13px}
+.panorama canvas,.medallion canvas{width:100%;height:100%;display:block;object-fit:cover}
+.darkroom{box-sizing:border-box;width:min(940px,96vw);max-height:94dvh;overflow:auto;background:linear-gradient(135deg,#301514,#100b0a 44%,#180e10);color:#f4debf;border:1px solid #996749;padding:clamp(14px,3vw,30px);box-shadow:0 15px 60px #000;font:16px Georgia}
+.darkroom::backdrop{background:#050303eb}
+.darkroom small{color:#e6a172;font:bold 11px monospace;letter-spacing:.14em}
+.darkroom h2{margin:6px 0 0;font:bold small-caps clamp(24px,4vw,42px)/1 Georgia;color:#ffeac9;text-shadow:0 2px #86402c}
+.drGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.drHead,.drTools,.drFiles,.drFoot,.drTones,.drProof{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.drHead{justify-content:space-between;flex-wrap:nowrap}
+.darkroom button{min-width:0;min-height:44px;width:auto;margin:0;background:#221412;color:#f1d3ac;border:1px solid #734336;font:bold 15px Georgia;padding:8px 11px;border-radius:2px;cursor:pointer}
+.darkroom button:hover,.darkroom :focus-visible{outline:2px solid #ffcb87}
+.darkroom button:disabled{opacity:.45}
+.darkroom [aria-pressed=true],.drFiles button:first-of-type,.drFoot button:last-child{background:linear-gradient(#a82129,#550910);border-color:#dc5151;color:#fff2d6}
+.drStage{border:1px solid #80543a;background:repeating-linear-gradient(135deg,#110d0d,#110d0d 5px,#171212 5px,#171212 6px);display:grid;place-items:center;overflow:hidden;padding:10px;min-height:160px}
+.drStage canvas{display:block;width:100%;min-width:0;touch-action:none;cursor:grab;outline:1px solid #b58963}
+.drStage.avatar canvas{border-radius:50%;max-width:40vh;box-shadow:0 0 0 3px #0c0706,0 0 0 4px #d1a364,0 0 28px #9c141a77}
+.drStage canvas:active{cursor:grabbing}
+.darkroom p{font:14px/1.4 system-ui;margin:10px 0;color:#dac0ac}
+.drRanges label{display:block;font:15px Georgia;margin:12px 0}
+.drRanges .readout{float:right;font:13px monospace;color:#ffbd86}
+.drRanges input{display:block;width:100%;height:22px;padding:0;margin:2px 0;accent-color:#e04442}
+.drTools button,.drFiles button,.drTones button{flex:auto}
+.drProof{margin:12px 0;color:#d9b993;font-size:14px}
+.drProof canvas{display:block;width:64px;border-radius:50%;border:1px solid #d8b487}
+.darkroom:has(.banner) .drProof canvas{width:150px;border-radius:0}
+.drFoot{border-top:1px solid #674036;padding-top:14px}
+.drFoot button:nth-child(3){margin-left:auto}
+@media(max-width:740px){
+ .drGrid{display:block}
+ .drStage.avatar canvas{max-width:26vh}
+ .drFoot{position:sticky;bottom:-14px;background:#170e0e;padding:8px 0}
+ .drFoot button{flex:1 1 42%;font-size:14px}
+ .darkroom .drHead button{flex:none}
+ .drStage.banner{min-height:80px}
+}
+
+.darkroom input[hidden]{display:none}.darkroom .drStage canvas:focus-visible{outline:3px solid #ffcc80}.drProof .roundProof canvas{box-shadow:0 0 12px #a31b25}
+
+.drTones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.drTones button{padding-inline:4px}.darkroom input[type=range]{box-sizing:border-box}.darkroom .drStage canvas{max-width:100%}.darkroom *{box-sizing:border-box}
+
+.wardrobe .panorama:has(canvas),.workspace .hero .panorama.backdrop:has(canvas){aspect-ratio:4;max-height:none;background:none}
+.wardrobe .panorama canvas,.workspace .hero .panorama canvas{height:auto;width:100%}
+
+
+.wardrobe .photoLaunch,.workspace .reviewPhotos{background:linear-gradient(115deg,#5b111b,#200d11);border:1px solid #c78858;color:#ffebc7;font:bold 17px Georgia;padding:14px;letter-spacing:.03em}
+.wardrobe .photoLaunch{width:100%}
+.photoManager .photoSlots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+.photoManager section{padding:16px;background:#100b0c;border-top:2px solid #9e3435;min-width:0}
+.photoManager button{margin:4px;min-height:44px;white-space:normal}
+.photoManager input{display:block;box-sizing:border-box;width:100%;margin:12px 0;padding:12px}
+.photoManager img,.photoManager canvas{display:block;max-width:100%;max-height:42vh;margin:18px auto}
+.photoManager .proof-avatar{width:min(200px,100%);border-radius:50%}
+.workspace [data-profile-media] img{display:block;width:100%;height:100%;object-fit:cover;max-width:none}
+.workspace .portrait[data-profile-media]{overflow:hidden;padding:0}
+.workspace .panorama[data-profile-media]{aspect-ratio:4;height:auto;max-height:none;background:none;overflow:hidden}
