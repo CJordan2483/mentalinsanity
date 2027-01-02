@@ -455,6 +455,27 @@ body.portal{--bone:#f4e5c8;--rule:#49352c;--ink:#100e0e;background:radial-gradie
 .wardrobe .locks input{width:16px;height:16px;accent-color:#ac262f;margin:0}
 @media(max-width:740px){.wardrobe .tools{margin:4px 0}.wardrobe .tools button{margin:0}.wardrobe .locks label{font-size:13px}}
 
+/* MI-09.15 • The shared author button owns identity, permissions and navigation. */
+.portal .workspace .post{--ink:#deaf7c;border-top:1px solid color-mix(in srgb,var(--ink) 52%,#291416);background:linear-gradient(150deg,#1a1211,#100e0f 68%);min-width:0}
+.portal .workspace .post .author{width:100%;padding:0;margin:0 0 12px;border:0;background:none;white-space:normal}
+.post .author .idCard{position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:19px 22px;border:1px solid #644737;border-left:3px solid var(--ink);background:linear-gradient(95deg,#0b0809 4%,#100b0deb 42%,#0c080b55),url(images/asylum-hall.png) center 47%/cover;box-shadow:0 5px 16px #0005;overflow:hidden}
+.post .author .idCard:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(112deg,color-mix(in srgb,var(--ink) 17%,transparent),transparent 38%,transparent 75%,#100909b0)}
+.post .author .idCard:after{content:'View profile  ›';font:bold small-caps 16px Georgia;color:#ffe9ca;background:#0b0809da;border:1px solid color-mix(in srgb,var(--ink) 56%,#100b09);padding:9px 13px}
+.post .author:is(:hover,:focus-visible) .idCard{border-color:var(--ink)}
+.post .author .idCard .portrait{width:76px;height:76px;min-width:0;box-sizing:border-box;font-size:38px}
+.post .author .idCard strong{display:block;font:bold small-caps clamp(21px,2.3vw,30px)/1.1 Georgia;color:#fff0ce;text-shadow:0 2px 0 #6a4536,0 4px 6px #000;overflow-wrap:anywhere}
+.post .author .idCard div:last-child{min-width:0;overflow-wrap:anywhere}
+.post .author .idCard .meta{margin:5px 0 0;font:14px/1.4 system-ui;color:#f1dcca}
+.post .author .idCard .badge{display:inline-block;margin:6px 6px 0 0;padding:3px 8px;font:bold 11px/1.4 system-ui;letter-spacing:.05em;border:1px solid #aa6851;background:#490f15;color:#ffe6b6}
+.workspace .post .signature{border-top:0;padding:0;color:#dbc4af;font:italic 16px/1.5 Georgia;overflow-wrap:anywhere}
+.workspace .post .signature:before{display:block;content:'';width:min(195px,80%);height:1px;margin:18px 0 10px;background:linear-gradient(90deg,var(--ink),transparent)}
+@media(max-width:650px){
+ .post .author .idCard{gap:10px;padding:14px 10px;background-position:60% center}
+ .post .author .idCard .portrait{width:52px;height:52px;font-size:27px}
+ .post .author .idCard:after{content:'›';padding:0;background:none;border:none;font-size:26px;color:var(--ink)}
+ .post .author .idCard .meta{font-size:12px}
+}
+
 /* Four independent 8:1 horizontal scenes in a single 2:1 atlas. */
 [data-room=entry],.portal:has([data-home=entry],[data-board=entry]){--strip:0%;--tone:#ebba77}
 [data-room=hearth],.portal:has([data-home=hearth],[data-board=hearth]){--strip:33.333%;--tone:#ed9974}
