@@ -25,7 +25,7 @@ const games = [
   ['lab-arc','Swinging wide across the gap at 8.1 m/s','Rope Lab'],
   ['lab-line','A near-vertical rope over the third gate','Rope Lab']
  ], focus:'Include the build number and what happened just before the issue.'},
- {id:'pip', slug:'ball-game', summary:'Currently in early development.', title:'Ball Game (working title)', shots:[
+ {id:'pip', slug:'ball-game', summary:'Currently in early development.', title:'(Working Title)', shots:[
   ['82','An eight ball and a hockey puck on a basketball court with a hoop'],
   ['86','Pip and Puck face off in the arena with touch controls'],
   ['84','Playtest menu with local and solo practice options']

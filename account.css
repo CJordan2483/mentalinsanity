@@ -248,13 +248,13 @@ body.portal{--bone:#f4e5c8;--rule:#49352c;--ink:#100e0e;background:radial-gradie
 .workspace .topic strong{font-size:19px}
 .workspace .topic:hover{background-color:#52251e55}
 .workspace .topic:after{border-color:#cf9276}
-.workspace:has(>label input[type=search])>.topic{padding:16px 34px 16px 78px;background:linear-gradient(90deg,#251b18,#151111);border:1px solid var(--rule);border-bottom:0}
-.workspace:has(>label input[type=search])>.topic:hover{background:#361916}
-.workspace:has(>label input[type=search])>.topic:before{content:"";width:40px;height:40px;left:17px;border:1px solid #945d42;border-radius:50%;background:#100b09 url(images/asylum-boards.svg) 0 50%/400% 100% no-repeat;clip-path:none;box-shadow:0 0 0 3px #100b09}
-.workspace:has(>label input[type=search])>.topic:nth-of-type(4n):before{background-position:33.333% 50%}
-.workspace:has(>label input[type=search])>.topic:nth-of-type(4n+1):before{background-position:66.667% 50%}
-.workspace:has(>label input[type=search])>.topic:nth-of-type(4n+2):before{background-position:100% 50%}
-.workspace:has(>label input[type=search])>.topic:has(+h2),.workspace:has(>label input[type=search])>.topic:last-child{border-bottom:1px solid var(--rule)}
+:is(.workspace:has(>label input[type=search]),.gameWing)>.topic{padding:16px 34px 16px 78px;background:linear-gradient(90deg,#251b18,#151111);border:1px solid var(--rule);border-bottom:0}
+:is(.workspace:has(>label input[type=search]),.gameWing)>.topic:hover{background:#361916}
+:is(.workspace:has(>label input[type=search]),.gameWing)>.topic:before{content:"";width:40px;height:40px;left:17px;border:1px solid #945d42;border-radius:50%;background:#100b09 url(images/asylum-boards.svg) 0 50%/400% 100% no-repeat;clip-path:none;box-shadow:0 0 0 3px #100b09}
+:is(.workspace:has(>label input[type=search]),.gameWing)>.topic:nth-of-type(4n):before{background-position:33.333% 50%}
+:is(.workspace:has(>label input[type=search]),.gameWing)>.topic:nth-of-type(4n+1):before{background-position:66.667% 50%}
+:is(.workspace:has(>label input[type=search]),.gameWing)>.topic:nth-of-type(4n+2):before{background-position:100% 50%}
+:is(.workspace:has(>label input[type=search]),.gameWing)>.topic:has(+h2),:is(.workspace:has(>label input[type=search]),.gameWing)>.topic:last-child{border-bottom:1px solid var(--rule)}
 .workspace:has(>.hero)>.postBody{margin:24px 0 10px;font:19px/1.6 Georgia,serif;color:#eee0c9}
 .workspace:has(>.hero)>blockquote{margin:0 0 22px;border-left:3px solid #ac3936;padding:12px 20px;font:italic 18px Georgia,serif;background:#251917;color:#e2bfa5}
 .workspace:has(>.hero)>button:not(.portalBack){width:auto;display:inline-block;margin-right:8px}
@@ -281,8 +281,8 @@ body.portal{--bone:#f4e5c8;--rule:#49352c;--ink:#100e0e;background:radial-gradie
  .portal header>a{width:44px}
  .portal header>div{width:37%;font-size:7px}
  .portal .returnLinks{font-size:9px}
- .workspace:has(>label input[type=search])>.topic{padding:14px 24px 14px 60px}
- .workspace:has(>label input[type=search])>.topic:before{left:11px;width:34px;height:34px}
+ :is(.workspace:has(>label input[type=search]),.gameWing)>.topic{padding:14px 24px 14px 60px}
+ :is(.workspace:has(>label input[type=search]),.gameWing)>.topic:before{left:11px;width:34px;height:34px}
 }
 /* Keep board search and return controls within easy reach. */
 .portal section:has(.workspace>.portalBack){position:relative}
@@ -345,6 +345,17 @@ body.portal{--bone:#f4e5c8;--rule:#49352c;--ink:#100e0e;background:radial-gradie
 .wardrobe button{width:auto;min-width:0}.wardrobe .dressHead button{flex:none}.wardrobe .tailor section button{display:inline-block}.wardrobe .nameplate span{flex:none}.wardrobe .nameplate strong{overflow-wrap:anywhere}
 
 .wardrobe button[hidden]{display:none}.wardrobe .restore{margin-top:8px}.workspace .portrait.medallion{padding:0}
+
+.wardrobe .workbench .backdrop:not([hidden]){display:flex;align-items:center;gap:12px;padding:12px;width:100%;margin:10px 0;border:1px solid #794f3f}
+.workbench .medallion{width:58px;flex:none}
+.workbench small{background:#0b0808e6;padding:7px;color:#ffedcd}
+.wardrobe [data-choice]:is([data-choice=Frame],[data-choice=Metal],[data-choice=Ground]){border-bottom:3px solid var(--chip);background:linear-gradient(115deg,color-mix(in srgb,var(--chip) 26%,#100b09),#100b09);color:#fff0dc}
+.wardrobe :is([data-choice=Frame],[data-choice=Metal],[data-choice=Ground]):before{content:'';display:inline-block;width:.68em;height:.68em;background:var(--chip);box-shadow:0 0 6px var(--chip);transform:rotate(45deg);margin:0 .65em 0 .15em}
+.wardrobe [data-choice][aria-pressed=true]{outline:2px solid #ffe3ac;outline-offset:1px}
+:is(.wardrobe,.workspace) .medallion:is([data-finish=Copper],[data-finish=Amber],[data-finish=Pearl],[data-finish=Ice]){border:5px double var(--rim)}
+:is(.wardrobe,.workspace) .medallion:is([data-finish=Ember],[data-finish=Jade],[data-finish=Iris],[data-finish=Rose]){border:3px dashed var(--rim)}
+:is(.wardrobe,.workspace) .medallion:is([data-finish=Teal],[data-finish=Cobalt],[data-finish=Orchid],[data-finish=Lime]){border:5px ridge var(--rim)}
+.wardrobe .medallion[data-aura=Nova],.workspace .portrait.medallion[data-aura=Nova]{box-shadow:0 0 0 2px #100709,0 0 0 3px var(--rim),0 0 17px var(--rim),0 0 31px var(--rim)}
 
 /* MI-09.10. Only the shared member view, never dashboard, editor or game cards. */
 .portal:has(.workspace>.portalBack+.hero):not(:has(.avatars)) header{
@@ -525,3 +536,49 @@ body.portal{--bone:#f4e5c8;--rule:#49352c;--ink:#100e0e;background:radial-gradie
  .workspace .homeChoices fieldset:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}
  .workspace .homeChoices button[data-room]:last-child{grid-column:1/-1}
 }
+
+.workspace .grinnWelcome{
+ position:relative;isolation:isolate;overflow:hidden;margin:18px 0 12px;padding:clamp(18px,3vw,38px);
+ border:1px solid #864335;border-left:4px solid #c32831;
+ background:linear-gradient(95deg,#090608 12%,#1c0c0be8 50%,#16070755),url(images/asylum-hall.png) center/cover
+}
+.grinnWelcome:after{content:"";position:absolute;inset:0 0 0 auto;height:100%;aspect-ratio:1;background:url(images/asylum-faces.png) 0 0/400% 300%;mask-image:radial-gradient(ellipse,#000 38%,transparent 71%);z-index:-1}
+.workspace .grinnWelcome small{color:#ff8571;font:bold 12px monospace;letter-spacing:.14em}
+.workspace .grinnWelcome h2{font:bold small-caps clamp(24px,3.7vw,52px)/1 Georgia;color:#ffe5ba;text-shadow:0 2px #734237,0 4px 8px #000;margin:12px 0}
+.grinnWelcome p{font:italic 19px/1.5 Georgia;color:#f4ddc8;max-width:min(62%,47ch)}
+.arrival,.pulseBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.workspace .arrival button,.workspace .pulseBar button,.workspace .unreadOnly{background:#170e0df5;color:#f3d6b3;border:1px solid #754739;padding:10px 14px;font:bold 15px Georgia;min-height:44px}
+.workspace .arrival button:first-child,.workspace .unreadOnly[aria-pressed=true]{background:linear-gradient(#ad2027,#600911);border-color:#eb594b;color:#fff1da}
+.workspace :is(.arrival,.pulseBar) button:hover{border-color:#ffc180;color:white}
+.workspace .pulseBar{margin:12px 0}
+.workspace .freshTopic{border-left:3px solid #e6383d}
+.workspace :is(.grinnWelcome,.pulseBar button,.topic)[hidden]{display:none}
+.workspace .unreadOnly:disabled{opacity:.7}
+@media(max-width:760px){
+ .workspace .grinnWelcome{padding-top:148px}
+ .grinnWelcome:after{height:165px;right:calc(50% - 82px)}
+ .grinnWelcome p{max-width:none;font-size:17px}
+ .arrival button,.pulseBar button{flex:1 1 125px}
+}
+
+.workspace .arrival button,.workspace .pulseBar button,.workspace .unreadOnly{width:auto;margin:0}
+@media(min-width:761px){
+ .workspace .grinnWelcome{padding-right:34%;min-height:254px}
+ .grinnWelcome:after{height:auto;width:38%;top:50%;bottom:auto;transform:translateY(-50%)}
+ .grinnWelcome p{max-width:48ch}
+ .workspace .arrival button{flex:1 1 145px}
+}
+
+.workspace .gameWing{grid-column:1/-1;min-width:0;margin:12px 0 0;border:1px solid #654039;background:#100a09}
+.gameWing summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:18px clamp(14px,3vw,32px);gap:6px 12px;min-height:100px;color:#ffe7c3;text-shadow:0 2px 5px #000;background:linear-gradient(90deg,#0e0909 5%,#140909ef 46%,#09050835 85%,#090508ce),var(--cover,url(images/asylum-hall.png)) right 42% / 65% auto no-repeat}
+.gameWing summary::-webkit-details-marker{display:none}
+.gameWing[data-art=nine]{--cover:url(images/nine-below-71.jpg)}
+.gameWing[data-art=ball]{--cover:url(images/ball-game-82.jpg)}
+.gameWing summary strong{font:bold small-caps clamp(20px,2.4vw,32px)/1.12 Georgia;overflow-wrap:anywhere;max-width:50%}
+.gameWing summary span{font:bold 12px monospace;letter-spacing:.12em;text-transform:uppercase;color:#ffb68c}
+.gameWing summary:after{content:'+';grid-area:1/2/3/3;font:26px Georgia;text-align:center;width:34px;line-height:34px;background:#120807da;border:1px solid #b07352;border-radius:50%}
+.gameWing[open] summary:after{content:'−'}
+.gameWing summary:hover,.gameWing summary:focus-visible{outline:2px solid #ed9868;outline-offset:-2px}
+.workspace .gameWing>.topic{width:100%;margin:0}
+.workspace:has(>label input[type=search]) .gameWing>.topic:before{position:absolute;top:50%;transform:translateY(-50%);background-position:66.667% 50%}
+@media(max-width:600px){.gameWing summary{background-size:100% 100%,cover}.gameWing summary strong{max-width:100%}}
