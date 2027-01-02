@@ -41,7 +41,7 @@ function releases(g){
  }).join('')||(state?'<p>No builds available yet. Each release will include installation steps and a list of changes.</p>':'<p>Release service offline. Availability is unknown.</p>')}</section>`
 }
 function shot(g,i){
- const [id,alt]=g.shots[i]
+ const [id,alt]=i==='cover' ? (g.cover||g.shots[0]) : g.shots[i]
  return '<img src="images/'+g.slug+'-'+id+'.jpg" alt="'+esc(alt)+'">'
 }
 function gallery(g){
@@ -118,7 +118,7 @@ function render(){
    if((new URL(el.href).searchParams.get('view')||'games')===current)el.setAttribute('aria-current','page')
  }
  const cards='<div id="games" class="grid">'+games.map((g,i)=>
-   '<article><a class="cover" href="'+link(g)+'">'+shot(g,0)+'</a><small>Game 0'+(i+1)+'</small><h3>'+esc(g.title)+'</h3><a class="action" href="'+link(g)+'">View game →</a></article>'
+   '<article><a class="cover" href="'+link(g)+'">'+shot(g,'cover')+'</a><small>Game 0'+(i+1)+'</small><h3>'+esc(g.title)+'</h3><a class="action" href="'+link(g)+'">View game →</a></article>'
  ).join('')+'</div>'
  if(game)page.innerHTML='<a class="action" href="'+link(game)+'">Open '+esc(game.title)+' →</a>'+product(game)
  else if(view==='profile')page.innerHTML=profile()
