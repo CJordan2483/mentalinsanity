@@ -345,3 +345,101 @@ body.portal{--bone:#f4e5c8;--rule:#49352c;--ink:#100e0e;background:radial-gradie
 .wardrobe button{width:auto;min-width:0}.wardrobe .dressHead button{flex:none}.wardrobe .tailor section button{display:inline-block}.wardrobe .nameplate span{flex:none}.wardrobe .nameplate strong{overflow-wrap:anywhere}
 
 .wardrobe button[hidden]{display:none}.wardrobe .restore{margin-top:8px}.workspace .portrait.medallion{padding:0}
+
+/* MI-09.10. Only the shared member view, never dashboard, editor or game cards. */
+.portal:has(.workspace>.portalBack+.hero):not(:has(.avatars)) header{
+ aspect-ratio:8;max-height:165px;background-position:center,center 32%
+}
+.portal:has(.workspace>.portalBack+.hero):not(:has(.avatars)) header>div{width:24%}
+.portal:has(.workspace>.portalBack+.hero):not(:has(.avatars)) header>a{width:6%}
+.workspace:has(>.portalBack+.hero):not(:has(.avatars)){
+ --accent:#daa974;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+}
+.workspace:has(>.portalBack+.hero):not(:has(.avatars))>:not(button){grid-column:1/-1;margin:0}
+.workspace:not(:has(.avatars))>.portalBack+.idCard.hero{
+ --size:clamp(106px,12vw,168px);
+ display:grid;grid-template-columns:var(--size) minmax(0,1fr);gap:0 clamp(14px,2.5vw,32px);
+ align-items:start;padding:0 0 22px;background:linear-gradient(120deg,var(--b),#110e0e 66%);
+ border:1px solid var(--accent);border-bottom-width:3px;
+}
+.workspace:not(:has(.avatars))>.portalBack+.hero::before,
+.workspace:not(:has(.avatars))>.portalBack+.hero>.panorama{
+ grid-column:1/-1;grid-row:1;position:relative;order:0;width:100%;inset:auto;
+ aspect-ratio:4;z-index:0;border:none;border-bottom:1px solid var(--accent);
+}
+.workspace:not(:has(.avatars))>.portalBack+.hero:before{
+ background:linear-gradient(0deg,#090606aa,transparent 40%),url(images/first-line.png) center/cover
+}
+.workspace:not(:has(.avatars))>.portalBack+.hero:has(.panorama):before,
+.workspace:not(:has(.avatars))>.portalBack+.hero:after{display:none}
+.workspace:not(:has(.avatars))>.portalBack+.hero>.portrait{
+ grid-column:1;grid-row:2;z-index:1;margin:-28% 0 0 20%;width:var(--size);height:var(--size);
+ font-size:calc(var(--size)*.58);outline:5px solid #110c0c;outline-offset:1px;
+ box-shadow:0 0 0 7px var(--accent),0 10px 24px #0009,0 0 var(--shine,0px) 8px var(--accent);
+}
+.workspace:not(:has(.avatars))>.portalBack+.hero>div:not(.panorama){
+ grid-column:2;grid-row:2;margin:16px 18px 0 calc(var(--size)*.2)
+}
+.workspace:not(:has(.avatars))>.portalBack+.hero>div:not(.panorama):before{
+ content:"THE ASYLUM   /   MEMBER FILE";display:block;font:700 10px/1.4 monospace;letter-spacing:.2em;color:var(--accent)
+}
+.workspace:not(:has(.avatars))>.portalBack+.hero strong{
+ display:block;font:700 small-caps clamp(30px,3.5vw,52px)/1.14 Georgia,serif;
+ color:#fff0d4;text-shadow:0 2px #876849,0 4px 4px #000;margin:3px 0 7px
+}
+.workspace:not(:has(.avatars))>.portalBack+.hero .meta{display:inline-block;margin-right:20px}
+.workspace:not(:has(.avatars))>.portalBack+.hero .badge{display:inline-block;margin:6px 8px 0 0}
+.workspace:has(>.portalBack+.hero):not(:has(.avatars))>p:not(.postBody){
+ color:#d4c5b6;font:15px/1.5 system-ui
+}
+.workspace:has(>.portalBack+.hero):not(:has(.avatars))>.postBody{
+ padding:16px 20px 10px;background:linear-gradient(90deg,#211b19,transparent);
+ border-left:2px solid var(--accent);white-space:pre-wrap
+}
+.workspace:has(>.portalBack+.hero):not(:has(.avatars))>.postBody:before{
+ content:"ABOUT ME";display:block;font:bold 11px monospace;letter-spacing:.2em;color:var(--accent);margin-bottom:8px
+}
+.workspace:has(>.portalBack+.hero):not(:has(.avatars))>blockquote{
+ font:italic clamp(18px,2vw,24px)/1.4 Georgia;color:#efcdab;padding:12px 20px;
+ border-left:2px solid var(--accent);background:#1b1212
+}
+.workspace:has(>.portalBack+.hero):not(:has(.avatars))>button:not(.portalBack){
+ margin:0;width:100%;min-height:46px
+}
+.workspace:has(>.portalBack+.hero):not(:has(.avatars))>button.primary+button{
+ border-color:var(--accent);color:#ffe0ac;background:linear-gradient(#413025,#1e1511)
+}
+.wardrobe .tools{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.wardrobe .tools button{flex:1;padding:6px;min-height:40px}
+.wardrobe .tools button:disabled{opacity:.5}
+.wardrobe fieldset.ensembles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wardrobe .ensembles button{display:flex;align-items:center;gap:10px;color:#fff0ce;text-shadow:0 2px 4px black;text-align:left;padding:6px;background:#180f0f}
+.wardrobe .ensembles .medallion{width:44px;flex:none}
+.wardrobe .ensembles button[aria-pressed=true]{background:#42171b}
+.wardrobe .tailor section{border-top:2px solid var(--accent)}
+@media(max-width:640px){
+ .portal:has(.workspace>.portalBack+.hero):not(:has(.avatars)) header{aspect-ratio:4.3}
+ .portal:has(.workspace>.portalBack+.hero):not(:has(.avatars)) header>div{width:38%}
+ .portal:has(.workspace>.portalBack+.hero):not(:has(.avatars)) header>a{width:10%}
+ .workspace:not(:has(.avatars))>.portalBack+.idCard.hero{--size:clamp(68px,20vw,95px);padding-bottom:14px;column-gap:16px}
+ .workspace:not(:has(.avatars))>.portalBack+.hero>div:not(.panorama){margin-top:10px;margin-right:9px}
+ .workspace:not(:has(.avatars))>.portalBack+.hero>div:not(.panorama):before{font-size:9px;letter-spacing:.07em}
+ .workspace:not(:has(.avatars))>.portalBack+.hero strong{font-size:26px}
+ .workspace:not(:has(.avatars))>.portalBack+.hero .meta{margin-right:4px;font-size:12px}
+ .workspace:has(>.portalBack+.hero):not(:has(.avatars)){grid-template-columns:1fr 1fr;gap:8px}
+ .workspace:has(>.portalBack+.hero):not(:has(.avatars))>button:nth-of-type(2){grid-column:1/-1}
+ .wardrobe .ensembles button{font-size:12px;gap:6px}
+ .wardrobe .ensembles .medallion{width:32px}
+ .wardrobe .tools button{font-size:12px}
+}
+@media(max-height:720px) and (max-width:740px){.wardrobe .tailor section{position:static}}
+
+.workspace .hero .portrait+.panorama:before{content:none}
+.workspace:has(>.hero[data-frame="Silver"]){--accent:#b9ccde}
+.workspace:has(>.hero[data-frame="Bone"]){--accent:#fff0ce}
+.workspace:has(>.hero[data-frame="Crimson"]){--accent:#ff6571}
+.wardrobe .locks{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.wardrobe .locks label{margin:0;display:flex;gap:5px;align-items:center;font:14px Georgia;color:#edcfaa;min-height:32px}
+.wardrobe .locks input{width:16px;height:16px;accent-color:#ac262f;margin:0}
+@media(max-width:740px){.wardrobe .tools{margin:4px 0}.wardrobe .tools button{margin:0}.wardrobe .locks label{font-size:13px}}
