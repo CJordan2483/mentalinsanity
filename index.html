@@ -51,6 +51,31 @@
 <p><strong>The label stays independent. So does everything else.</strong></p>
 <div class="actions"><a href="big-grinn.html">Meet Big Grinn →</a><a href="mental-health.html">Mental Health →</a><a href="#divisions">Explore the divisions ↑</a></div>
 </div></section>
+<section id="gates" aria-labelledby="gate-title">
+<img class="gateArt" src="images/beyond-gates.png" loading="lazy" width="2172" height="724" alt="Big Grinn holds open the iron gates. Two figures follow a crimson path to The Asylum.">
+<div class="gateCopy">
+<div class="gateKicker">The Asylum</div>
+<h2 id="gate-title">Beyond <br>the Gates</h2>
+<p>“You gonna stand out there all night?”</p>
+<div class="gateActions"><button data-enter>Join The Asylum</button><button id="peek">Peek inside</button></div>
+</div>
+</section>
+<dialog id="inside" aria-labelledby="inside-title">
+<form method="dialog"><button aria-label="Close preview">×</button></form>
+<div class="gateKicker">Inside The Asylum</div>
+<h2 id="inside-title">The Dressing Room</h2>
+<div class="gateScenes">
+<div><div class="gateMirror"><i></i></div>
+<p>Pick a face for the forums. Members can change portraits, frames and banners whenever they like.</p>
+<div id="masks" aria-label="Try a portrait" role="group"></div></div>
+<div hidden><div class="gateHall"></div>
+<p>Meet the crew in the Common Room. Head up to the Bell Tower to swap runs, ask questions or show us where you got stuck.</p></div>
+<div hidden><div class="gateGame"></div>
+<p>Want to play Nine Below before release? Members can request closed alpha access. Downloads open after approval.</p></div>
+</div>
+<div class="gateSteps" role="group" aria-label="Explore The Asylum"><button aria-pressed="true">Dressing Room</button><button aria-pressed="false">Forums</button><button aria-pressed="false">Playtesting</button></div>
+<button data-enter>Join The Asylum</button>
+</dialog>
 </main>
 <details class="history"><summary>About CJ Jordan</summary>
 
@@ -119,4 +144,32 @@ panels.forEach((panel,i)=>{
 window.addEventListener('hashchange',restore)
 home.onclick=()=>choose(-1)
 restore()
+{
+ const inside=document.querySelector('#inside')
+ const member=()=>!document.querySelector('.member .identity').hidden
+ const refreshGates=()=>document.querySelectorAll('[data-enter]').forEach(b=>{
+  b.textContent=member()?'Enter The Asylum':'Join The Asylum'
+  b.onclick=()=>{inside.close();if(member())location.assign('account.html');else document.querySelector('#join').click()}
+ })
+ refreshGates()
+ window.addEventListener('pageshow',refreshGates)
+ document.querySelector('#peek').onclick=()=>inside.showModal()
+ const steps=inside.querySelectorAll('.gateSteps button')
+ const scenes=inside.querySelectorAll('.gateScenes>div')
+ steps.forEach((b,i)=>b.onclick=()=>{
+  steps.forEach((n,k)=>{n.setAttribute('aria-pressed',k===i);scenes[k].hidden=k!==i})
+  inside.querySelector('h2').textContent=['The Dressing Room','The Forums','Nine Below'][i]
+ })
+ const masks=inside.querySelector('#masks')
+ for(const [i,name] of ['Big Grinn','Inferno','The Hood','Silenced'].entries()){
+  const b=document.createElement('button')
+  b.textContent=name
+  b.setAttribute('aria-pressed',i===0)
+  b.onclick=()=>{
+   for(const n of masks.children)n.setAttribute('aria-pressed',n===b)
+   inside.querySelector('.gateMirror i').style.backgroundPosition=(i*100/3)+'% 0'
+  }
+  masks.append(b)
+ }
+}
 </script></body></html>
